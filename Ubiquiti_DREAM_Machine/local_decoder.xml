@@ -72,7 +72,7 @@
 </decoder>
 <decoder name="ubiquiti-firewall">
   <prematch>\p\S+\p\s+DESCR=</prematch>
-  <regex>\p(\S+)\p\s+DESCR="([^"]*)"\s+IN=(\S*)\s+OUT=(\S*)\s+MAC=\S+\s+SRC=(\S+)\s+DST=(\S+)\s+LEN=\S+\s+TOS=\S+\s+PREC=\S+\s+TTL=\S+\s+ID=\S+(?:\s+DF)?\s+PROTO=(\S+)</regex>
+  <regex type="pcre2">\[([^\]]+)\]\s+DESCR="([^"]*)"\s+IN=(\S*)\s+OUT=(\S*)\s+MAC=\S+\s+SRC=(\S+)\s+DST=(\S+)\s+LEN=\S+\s+TOS=\S+\s+PREC=\S+\s+TTL=\S+\s+ID=\S+(?:\s+DF)?\s+PROTO=(\S+)</regex>
   <order>id, extra_data, iface, dst_iface, srcip, dstip, protocol</order>
 </decoder>
 <decoder name="ubiquiti-firewall-tcpudp">
